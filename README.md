@@ -10,13 +10,15 @@
 
 Part of the modular **[JSON API Builder](https://github.com/keshavsoft/json-api-builder-orchestrator)** ecosystem by [KeshavSoft](https://github.com/keshavsoft).
 
+Full ecosystem docs: **[api-builder-docs](https://keshavsoft.github.io/api-builder-docs/)**.
+
 ---
 
 ## 1. The Core Story: Why AST Hooking & Why Astring?
 
 ### The Complex Problem of Nested Route Mounting
 In modern modular frameworks like Hono or Express, sub-routers must be mounted into their parent routers:
-- `/api/v1/clinics/routes.js` must be imported and mounted by `/api/v1/routes.js`
+- `/api/v1/clinics/end-points.js` (or `routes.js`) must be imported and mounted by `/api/v1/routes.js`
 - `/api/v1/routes.js` must be imported and mounted by `/api/routes.js`
 - `/api/routes.js` must be mounted into the top-level application entrypoint.
 
