@@ -23,9 +23,10 @@ function toRoutePath(folderName) {
 
 const startFunc = ({ entries, ast }) => {
     // 1. Inject import AST snippets for each child route
-    for (const [childName] of entries) {
+    for (const [childName, childValue] of entries) {
         const localName = toVariableName(childName);
-        const importPath = `./${childName}/routes.js`;
+        const fileName = typeof childValue["routes.js"] === "string" ? "routes.js" : "end-points.js";
+        const importPath = `./${childName}/${fileName}`;
 
         ast.body = ast.body.filter(node =>
             !(node.type === "ImportDeclaration" && node.source?.value === importPath)
