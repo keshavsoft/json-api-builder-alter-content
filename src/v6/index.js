@@ -1,15 +1,19 @@
 import traverseFunc from "json-traversal-core";
-import ifRoutesFile from "./ifRoutesFile.js";
-import ifEndPointsFile from "./ifEndPointsFile.js";
+import hookFile from "./hookFile.js";
+
+const ROUTE_FILES = ["routes.js", "end-points.js"];
+
+function getRouteFile(folderNode) {
+    return ROUTE_FILES.find(fileName => typeof folderNode[fileName] === "string");
+}
 
 function childRouteEntries(folderNode) {
     return Object.entries(folderNode).filter(([name, value]) =>
-        name !== "routes.js" &&
-        name !== "end-points.js" &&
+        !ROUTE_FILES.includes(name) &&
         value !== null &&
         typeof value === "object" &&
         !Array.isArray(value) &&
-        (typeof value["routes.js"] === "string" || typeof value["end-points.js"] === "string")
+        Boolean(getRouteFile(value))
     );
 }
 
@@ -24,20 +28,17 @@ function hookRoutes({ tree, outputRoot }) {
         const entries = childRouteEntries(folderNode);
         if (entries.length === 0) {
             return;
-        };
+        }
 
-        if (typeof folderNode["routes.js"] === "string") {
-            ifRoutesFile({ outputRoot, hookedFiles, parentPath, folderName, entries });
-        };
-
-        if (typeof folderNode["end-points.js"] === "string") {
-            ifEndPointsFile({ outputRoot, hookedFiles, parentPath, folderName, entries });
-        };
-
-        hookedFiles += 1;
+        for (const fileName of ROUTE_FILES) {
+            if (typeof folderNode[fileName] === "string") {
+                hookFile({ outputRoot, parentPath, folderName, fileName, entries });
+                hookedFiles += 1;
+            }
+        }
     });
 
     return { outputRoot, hookedFiles };
-};
+}
 
 export default hookRoutes;

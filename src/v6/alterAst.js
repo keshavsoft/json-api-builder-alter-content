@@ -55,7 +55,7 @@ const startFunc = ({ entries, ast }) => {
 
     const exportIndex = ast.body.findIndex(node => node.type === "ExportDefaultDeclaration");
     if (exportIndex < 0) {
-        throw new Error(`Default app export not found in AST definition: ${definitionPath}`);
+        throw new Error("Default app export not found in AST.");
     }
 
     ast.body = ast.body.filter(node =>
