@@ -1,0 +1,11 @@
+{
+  "api": {
+    "routes.js": "routes.estree.json",
+    "v1": {
+      "routes.js": "routes.estree.json",
+      "clinics": {
+        "end-points.js": "end-points.estree.json"
+      }
+    }
+  }
+}
