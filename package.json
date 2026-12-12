@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-alter-content",
-  "version": "1.6.3",
+  "version": "1.7.1",
   "description": "Alter content / hook routes stage for JSON API Builder.",
   "type": "module",
   "main": "./src/index.js",
