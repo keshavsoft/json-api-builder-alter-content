@@ -7,7 +7,6 @@ import createFiles from "json-api-builder-create-files";
 import insertContent from "json-api-builder-insert-content";
 import builderInput from "json-api-builder-input";
 
-const sourceRoot = inputV1?.treeConfigPath;
 const tree = builderInput?.content?.treeJson;
 const templates = builderInput?.templates;
 const outputRoot = path.resolve("test/v5/output");
@@ -17,7 +16,7 @@ test("V2 orchestrator builds complete application purely via AST and astring", (
     createFiles({ tree, outputRoot });
     insertContent({ tree, outputRoot, templates });
 
-    const result = hookRoutes({ tree, outputRoot, sourceRoot });
+    const result = hookRoutes({ tree, outputRoot });
 
     // console.log("--> V2 Complete application generated and verified at:", result);
 });
