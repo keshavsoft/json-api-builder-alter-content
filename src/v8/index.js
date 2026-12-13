@@ -17,22 +17,58 @@ function childRouteEntries(folderNode) {
     );
 };
 
-const startFunc = ({ tree, outputRoot, importSnippetTemplate, mountSnippetTemplate }) => {
+const startFunc = ({ tree, outputRoot, routesJsons, endpointsJsons }) => {
     let hookedFiles = 0;
-
+    // console.log("tree : ", tree);
     traverseFunc(tree, (folderName, folderNode, parentPath) => {
         if (folderNode === null || typeof folderNode !== "object" || Array.isArray(folderNode)) {
             return;
         }
 
         const entries = childRouteEntries(folderNode);
+
+        for (const fileName of ROUTE_FILES) {
+            if (typeof folderNode[fileName] === "string") {
+                hookFile({
+                    outputRoot, parentPath, folderName, fileName,
+                    entries, routesJsons, endpointsJsons
+                });
+
+                hookedFiles += 1;
+            }
+        };
+    });
+
+    return { outputRoot, hookedFiles };
+};
+
+const startFunc1 = ({ tree, outputRoot, routesJsons, endpointsJsons }) => {
+    let hookedFiles = 0;
+    // console.log("tree : ", tree);
+    traverseFunc(tree, (folderName, folderNode, parentPath) => {
+        if (folderNode === null || typeof folderNode !== "object" || Array.isArray(folderNode)) {
+            return;
+        }
+
+        const entries = childRouteEntries(folderNode);
+        console.log("entries : ", entries);
+
         if (entries.length === 0) {
             return;
         }
 
         for (const fileName of ROUTE_FILES) {
+
+            console.log("folderNode : ", folderNode);
+
             if (typeof folderNode[fileName] === "string") {
-                hookFile({ outputRoot, parentPath, folderName, fileName, entries, importSnippetTemplate, mountSnippetTemplate });
+
+                // console.log("fileName : ", fileName);
+                hookFile({
+                    outputRoot, parentPath, folderName, fileName,
+                    entries, routesJsons, endpointsJsons
+                });
+
                 hookedFiles += 1;
             }
         }

@@ -1,9 +1,16 @@
 import injectImport from "./injectImport.js";
 import injectMount from "./injectMount.js";
 
-const startFunc = ({ entries, ast, importSnippetTemplate, mountSnippetTemplate }) => {
-    injectImport({ entries, ast, importSnippetTemplate });
-    injectMount({ entries, ast, mountSnippetTemplate });
+const startFunc = ({ entries, ast, routesJsons, endpointsJsons }) => {
+    injectImport({
+        entries, ast,
+        importSnippetTemplate: routesJsons?.importJson
+    });
+
+    injectMount({
+        entries, ast,
+        mountSnippetTemplate: routesJsons?.mountJson
+    });
 
     return ast;
 };
