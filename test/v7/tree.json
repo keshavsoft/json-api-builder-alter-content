@@ -1,0 +1,11 @@
+{
+  "api": {
+    "routes.js": "routesJson",
+    "v1": {
+      "routes.js": "routesJson",
+      "receipts": {
+        "end-points.js": "endPointsJson"
+      }
+    }
+  }
+}
