@@ -1,5 +1,5 @@
-import injectImport from "./injectImport.js";
-import injectMount from "./injectMount.js";
+import injectImport from "./injectImport/index.js";
+import injectMount from "./injectMount/index.js";
 
 const startFunc = ({ entries, ast, routesJsons }) => {
     injectImport({
